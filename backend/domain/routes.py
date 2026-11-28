@@ -1,8 +1,8 @@
 from fastapi import APIRouter, Depends
 from core.auth import actor, allow
 from core.roles import REVIEW, WRITE
-from domain import call_sheet, catalog, measurement, outlet, spares
-from domain.schema import CardReading, Clearance, LensReturn, Loan, Outlet, SaveCard
+from domain import call_sheet, catalog, measurement, outlet, spares, trial
+from domain.schema import CardReading, Clearance, LensReturn, Loan, Outlet, SaveCard, TrialClose, TrialOpen, TrialRetest
 
 power = APIRouter(prefix='/booths')
 optics = APIRouter(prefix='/optics')
@@ -36,6 +36,24 @@ def judge(code: str,form: CardReading,user=Depends(actor)):
 def save(form: SaveCard,user=Depends(actor)):
     allow(user,WRITE)
     return measurement.save(form,user)
+
+
+@optics.post('/{code}/trials',status_code=201)
+def trial_open(code: str,form: TrialOpen,user=Depends(actor)):
+    allow(user,WRITE)
+    return trial.open_sheet(code,form,user)
+
+
+@optics.post('/{code}/trials/{sheet}/retest',status_code=202)
+def trial_retest(code: str,sheet: str,form: TrialRetest,user=Depends(actor)):
+    allow(user,WRITE)
+    return trial.retest(code,sheet,form,user)
+
+
+@optics.post('/{code}/trials/{sheet}/close')
+def trial_close(code: str,sheet: str,form: TrialClose,user=Depends(actor)):
+    allow(user,WRITE)
+    return trial.close(code,sheet,form,user)
 
 
 @cabinet.get('')

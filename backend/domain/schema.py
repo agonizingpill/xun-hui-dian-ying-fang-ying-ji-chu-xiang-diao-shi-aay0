@@ -1,4 +1,4 @@
-from typing import Annotated, Literal
+from typing import Annotated
 from pydantic import BaseModel, ConfigDict, Field, StringConstraints
 
 Code = Annotated[str, StringConstraints(strip_whitespace=True, pattern=r'^[A-Z0-9][A-Z0-9-]{2,23}$')]
@@ -44,3 +44,26 @@ class LensReturn(Input):
 
 class Clearance(Input):
     measurement_code: Code
+
+
+class Dials(Input):
+    edge_loss: list[Ratio] | None = None
+    color_error: list[Ratio] | None = None
+    flicker_index: list[Ratio] | None = None
+    frame_var: list[Ratio] | None = None
+
+
+class TrialRef(Input):
+    measurement_code: Code
+
+
+class TrialOpen(TrialRef):
+    dials: Dials | None = None
+
+
+class TrialRetest(CardReading):
+    pass
+
+
+class TrialClose(Input):
+    measurement_code: Code | None = None

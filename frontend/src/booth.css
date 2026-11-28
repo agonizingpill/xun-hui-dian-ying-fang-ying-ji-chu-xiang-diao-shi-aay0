@@ -42,6 +42,12 @@ input[type=checkbox] { width:auto; }
 .lens::before { content:''; display:block; width:42px; height:42px; border:3px solid var(--accent); border-radius:50%;
   outline:1px solid var(--line); outline-offset:3px; margin:8px 0 15px }
 .callout { padding:14px; border-left:3px solid var(--accent); background:var(--tint); margin-block:12px }
+.dials { display:grid; grid-template-columns:repeat(auto-fit,minmax(120px,1fr)); gap:8px; margin-block:10px }
+.dial { display:grid; gap:2px; padding:8px 10px; border:1px solid var(--line); background:var(--sheet) }
+.dial.moved { border-color:var(--accent) }
+.dial .tag { justify-self:start }
+.trial-actions { display:grid; gap:12px; grid-template-columns:repeat(auto-fit,minmax(min(22rem,100%),1fr)) }
+.bench { border-top:1px solid var(--line); margin-top:18px; padding-top:14px }
 .welcome .title { background:var(--sheet); border:1px solid var(--line); border-bottom:4px solid var(--accent); padding:1.6rem 1.35rem; min-height:13rem }
 @media(max-width:1000px) { .spread,.spread.reversed { grid-template-columns:1fr } }
 @media(max-width:720px) { .shell { display:block } }
